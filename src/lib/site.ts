@@ -24,7 +24,10 @@ export const site = {
   leadWebhook:
     import.meta.env.PUBLIC_LEAD_WEBHOOK_URL ||
     "https://script.google.com/macros/s/AKfycbxOrH4qxMXvn5CXIvGKszwXcH01cri8lYzeeZYF87KLRB1K_UYslnYIGqpzH6UtIzmN/exec",
-  origemWebhook: import.meta.env.PUBLIC_ORIGEM_WEBHOOK_URL ?? "",
+  // Contagem de visitas e cliques por origem, no painel. Só totais por dia; em desenvolvimento não envia.
+  origemWebhook:
+    import.meta.env.PUBLIC_ORIGEM_WEBHOOK_URL ??
+    (import.meta.env.PROD ? "https://painel.108-174-145-77.sslip.io/api/webhooks/origem" : ""),
   origemPainelWebhook: import.meta.env.PUBLIC_ORIGEM_PAINEL_WEBHOOK_URL ?? "",
   whatsappGroup: grupoAtivo.url,
   instagram:
