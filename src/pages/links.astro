@@ -6,7 +6,7 @@ import OrigemTracker from "../components/OrigemTracker.astro";
 import { site } from "../lib/site";
 
 const titulo = `${site.name} | Links`;
-const descricao = "Grupos de ofertas de cartas Pokémon, Instagram, TikTok e Facebook do Pokémon TCG Promo.";
+const descricao = "Grupos de ofertas de cartas Pokémon, blog, Instagram, TikTok e Facebook do Pokémon TCG Promo.";
 
 // Convites diretos dos grupos (o clique em chat.whatsapp.com conta como clique_grupo no OrigemTracker, página /links)
 // A lista fica em public/links/grupos.json: o painel grava ali quando um grupo novo é ativado.
@@ -22,16 +22,27 @@ const selos = [
   { arquivo: "venusaur", nome: "Venusaur" },
 ].slice(0, Math.max(2, grupos.length));
 
-// utm_medium=bio: o rastreador da landing atribui a visita do site à bio
-const botoes = [
+// Site e blog dividem uma linha (30/12/2026): o blog entrou sem a página ficar mais alta, no celular e no computador.
+// utm_medium=bio: o rastreador da landing e o do blog atribuem a visita à bio
+const atalhos = [
   {
     id: "site",
     texto: "Site oficial",
-    sub: "pokemontcgpromo.online",
+    sub: "Sobre o grupo",
     href: "/?utm_source=instagram&utm_medium=bio&utm_campaign=links",
     icone: "site",
     cor: "#3b82f6",
   },
+  {
+    id: "blog",
+    texto: "Blog",
+    sub: "Guias e preços",
+    href: "https://blog.pokemontcgpromo.online/?utm_source=instagram&utm_medium=bio&utm_campaign=links",
+    icone: "blog",
+    cor: "#f59e0b",
+  },
+];
+const botoes = [
   {
     id: "instagram",
     texto: "Instagram",
@@ -63,6 +74,7 @@ const WA =
 const ICONES: Record<string, string> = {
   site: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.6A15.7 15.7 0 0 0 8.1 8ZM12 20a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.2 5.6a15.7 15.7 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6Zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z",
   instagram: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1ZM12 2c-2.7 0-3.1 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15.1 2 14.7 2 12 2Z",
+  blog: "M6 3h9.5A2.5 2.5 0 0 1 18 5.5V21l-6-3.2L6 21V3Zm3 4v1.8h6V7H9Zm0 3.6v1.8h6v-1.8H9Z",
   tiktok: "M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.3 6.3 0 1 0 5.5 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6A4.6 4.6 0 0 1 16.6 2Z",
   facebook: "M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4Z",
 };
@@ -122,6 +134,21 @@ const ICONES: Record<string, string> = {
                 <span class="textos">
                   <strong>{g.texto}</strong>
                   <small>Entrar grátis</small>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+        <div class="par dupla">
+          {
+            atalhos.map((b) => (
+              <a class="botao vidro" href={b.href} data-botao={b.id} rel={b.href.startsWith("http") ? "noopener" : undefined} style={"--cor: " + b.cor}>
+                <span class="icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d={ICONES[b.icone]} /></svg>
+                </span>
+                <span class="textos">
+                  <strong>{b.texto}</strong>
+                  <small>{b.sub}</small>
                 </span>
               </a>
             ))
@@ -347,6 +374,7 @@ const ICONES: Record<string, string> = {
       .icone svg { width: 24px; height: 24px; }
       .icone.wa { background: #22c55e; }
       [data-botao="site"] .icone { background: #3b82f6; }
+      [data-botao="blog"] .icone { background: #f59e0b; }
       [data-botao="instagram"] .icone { background: linear-gradient(45deg, #f59e0b, #ec4899 55%, #8b5cf6); }
       [data-botao="tiktok"] .icone { background: #d946ef; }
       [data-botao="facebook"] .icone { background: #1877f2; }
@@ -358,6 +386,18 @@ const ICONES: Record<string, string> = {
 
       /* Grupos: verde com borda amarelo-ciano, piscando e com brilho que atravessa */
       .par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      /* Site e blog lado a lado: sem a seta e com o texto mais junto, para caber em meia largura */
+      .dupla .botao { gap: 10px; padding-right: 10px; }
+      .dupla .icone { width: 40px; height: 40px; }
+      .dupla .textos strong { font-size: 0.95rem; white-space: nowrap; }
+      .dupla .textos small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      @media (max-width: 374px) {
+        .dupla .botao { gap: 8px; padding: 10px 6px 10px 8px; }
+        .dupla .icone { width: 34px; height: 34px; border-radius: 10px; }
+        .dupla .icone svg { width: 20px; height: 20px; }
+        .dupla .textos strong { font-size: 0.86rem; }
+        .dupla .textos small { font-size: 0.68rem; letter-spacing: -0.01em; }
+      }
       .vip {
         gap: 10px;
         padding: 10px;
