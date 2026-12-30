@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import VoltarBlog from "../components/VoltarBlog.astro";
 import { site } from "../lib/site";
 ---
 
@@ -9,10 +10,10 @@ import { site } from "../lib/site";
 >
   <header class="border-b border-ink/10">
     <div class="mx-auto flex max-w-3xl items-center justify-between px-5 py-4">
-      <a href="/" class="font-display text-sm font-semibold tracking-wide text-ink sm:text-base hover:text-flame">
+      <a href="/" data-voltar-blog="← Blog Pokémon TCG Promo" class="font-display text-sm font-semibold tracking-wide text-ink sm:text-base hover:text-flame">
         ← {site.name}
       </a>
-      <a href="/" class="cta-ghost text-xs">Página Inicial</a>
+      <a href="/" data-voltar-blog="Voltar para o blog" class="cta-ghost text-xs">Página Inicial</a>
     </div>
   </header>
 
@@ -70,7 +71,8 @@ import { site } from "../lib/site";
     </div>
 
     <div class="mt-12 text-center">
-      <a class="cta" href="/">Voltar para a Página Inicial</a>
+      <a class="cta" href="/" data-voltar-blog="Voltar para o blog">Voltar para a Página Inicial</a>
     </div>
   </main>
+  <VoltarBlog />
 </Base>

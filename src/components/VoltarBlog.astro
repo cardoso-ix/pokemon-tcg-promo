@@ -1,0 +1,31 @@
+---
+// Privacidade e Termos também são abertos pelo rodapé do blog. Quem veio de lá volta para o blog,
+// não para a página inicial do site. Os links marcados com data-voltar-blog recebem o texto novo.
+const blog = "https://blog.pokemontcgpromo.online/";
+---
+
+<script is:inline define:vars={{ blog }}>
+  (function () {
+    var veioDoBlog = false;
+    try {
+      veioDoBlog = Boolean(document.referrer) && new URL(document.referrer).hostname === new URL(blog).hostname;
+    } catch (err) {
+      veioDoBlog = false;
+    }
+    if (!veioDoBlog) return;
+
+    var links = document.querySelectorAll("[data-voltar-blog]");
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      link.setAttribute("href", blog);
+      link.textContent = link.getAttribute("data-voltar-blog");
+      // "Voltar" do navegador devolve ao post exato que a pessoa lia; sem histórico, vai para a capa do blog
+      link.addEventListener("click", function (evento) {
+        if (window.history.length > 1) {
+          evento.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+  })();
+</script>
