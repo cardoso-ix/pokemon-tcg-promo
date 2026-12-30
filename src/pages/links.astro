@@ -1,6 +1,7 @@
 ---
-// Página "link na bio": reúne os canais (grupos 01 e 02, site, Instagram, TikTok, Facebook) numa tela só.
+// Página "link na bio": reúne os canais (grupos do WhatsApp, site, Instagram, TikTok, Facebook) numa tela só.
 // Independente da landing: não usa o Base.astro nem o global.css; só reaproveita o OrigemTracker (page_view e clique_grupo).
+import fs from "node:fs";
 import OrigemTracker from "../components/OrigemTracker.astro";
 import { site } from "../lib/site";
 
@@ -8,10 +9,18 @@ const titulo = `${site.name} | Links`;
 const descricao = "Grupos de ofertas de cartas Pokémon, Instagram, TikTok e Facebook do Pokémon TCG Promo.";
 
 // Convites diretos dos grupos (o clique em chat.whatsapp.com conta como clique_grupo no OrigemTracker, página /links)
-const grupos = [
-  { id: "grupo01", texto: "Grupo 01", href: "https://chat.whatsapp.com/IFxkHX9ADT29EIUHRkCHVo" },
-  { id: "grupo02", texto: "Grupo 02", href: "https://chat.whatsapp.com/BlW2Wq7JYE0AP7FeIJHiMP" },
-];
+// A lista fica em public/links/grupos.json: o painel grava ali quando um grupo novo é ativado.
+const lista: { numero: number; url: string }[] = JSON.parse(fs.readFileSync("public/links/grupos.json", "utf8"));
+const grupos = lista.map(({ numero, url }) => {
+  const n = String(numero).padStart(2, "0");
+  return { id: `grupo${n}`, texto: `Grupo ${n}`, href: url };
+});
+// Um selo por grupo, na ordem de abertura
+const selos = [
+  { arquivo: "charizard", nome: "Charizard" },
+  { arquivo: "blastoise", nome: "Blastoise" },
+  { arquivo: "venusaur", nome: "Venusaur" },
+].slice(0, Math.max(2, grupos.length));
 
 // utm_medium=bio: o rastreador da landing atribui a visita do site à bio
 const botoes = [
@@ -89,9 +98,12 @@ const ICONES: Record<string, string> = {
 
     <main>
       <header>
-        <div class="logos">
-          <img class="logo l1" src="/links/logo-charizard.webp" width="128" height="128" alt="Logo Pokémon TCG Promo com Charizard" />
-          <img class="logo l2" src="/links/logo-blastoise.webp" width="128" height="128" alt="Logo Pokémon TCG Promo com Blastoise" />
+        <div class:list={["logos", { tres: selos.length === 3 }]}>
+          {
+            selos.map((s, i) => (
+              <img class={`logo l${i + 1}`} src={`/links/logo-${s.arquivo}.webp`} width="128" height="128" alt={`Logo Pokémon TCG Promo com ${s.nome}`} />
+            ))
+          }
         </div>
         <h1>{site.name}</h1>
         <p class="chip">Grupo VIP de ofertas</p>
@@ -100,7 +112,7 @@ const ICONES: Record<string, string> = {
 
       <nav aria-label="Links">
         <p class="rotulo">Grupos de promoção no WhatsApp</p>
-        <div class="par">
+        <div class:list={["par", { tres: grupos.length === 3 }]}>
           {
             grupos.map((g) => (
               <a class="botao vip" href={g.href} data-botao={g.id} rel="noopener" style="--cor: #22c55e">
@@ -249,6 +261,11 @@ const ICONES: Record<string, string> = {
       }
       .l1 { transform: rotate(-6deg); margin-right: -14px; z-index: 1; }
       .l2 { transform: rotate(6deg); animation-delay: -2s; }
+      /* Três selos: o do meio na frente e reto, os outros inclinados para fora */
+      .tres .logo { width: 112px; height: 112px; }
+      .tres .l1 { margin-right: -16px; z-index: 0; }
+      .tres .l2 { transform: none; z-index: 1; }
+      .tres .l3 { transform: rotate(6deg); margin-left: -16px; animation-delay: -1s; }
       @keyframes flutua {
         0%, 100% { translate: 0 0; }
         50% { translate: 0 -6px; }
@@ -364,6 +381,12 @@ const ICONES: Record<string, string> = {
       .vip:hover, .vip:focus-visible { border-color: transparent; }
       .par .vip:nth-child(2) { animation-delay: 0.65s; }
       .par .vip:nth-child(2)::after { animation-delay: 1.3s; }
+      /* Três grupos lado a lado: ícone em cima do texto para caber no celular */
+      .par.tres { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .par.tres .vip { flex-direction: column; gap: 6px; padding: 12px 4px 10px; text-align: center; }
+      .par.tres .vip .textos small { white-space: nowrap; }
+      .par .vip:nth-child(3) { animation-delay: 0.3s; }
+      .par .vip:nth-child(3)::after { animation-delay: 0.6s; }
       @keyframes pisca {
         0%, 100% { box-shadow: 0 0 10px rgba(34, 211, 238, 0.35), 0 0 0 0 rgba(250, 204, 21, 0.7); }
         50% { box-shadow: 0 0 22px rgba(34, 211, 238, 0.6), 0 0 0 8px rgba(250, 204, 21, 0); }
