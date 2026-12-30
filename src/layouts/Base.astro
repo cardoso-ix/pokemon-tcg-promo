@@ -8,6 +8,8 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** A página inicial usa só a fonte local (Archivo) e dispensa as do Google, para abrir mais rápido no celular. */
+  fontesGoogle?: boolean;
 }
 
 const title = Astro.props.title ?? `${site.name} — Grupo VIP de Ofertas & Cupons no WhatsApp`;
@@ -36,12 +38,17 @@ const ogImage = "https://cdn.magicpatterns.com/patterns/generated-images/4ed4fd8
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Tektur:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    {Astro.props.fontesGoogle !== false && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Tektur:wght@500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </>
+    )}
+    <slot name="head" />
     <MetaPixel />
   </head>
   <body class="bg-[#070d1e] text-slate-100 min-h-screen overflow-x-clip antialiased selection:bg-emerald-500 selection:text-white">

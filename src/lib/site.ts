@@ -31,7 +31,7 @@ export const site = {
   origemPainelWebhook: import.meta.env.PUBLIC_ORIGEM_PAINEL_WEBHOOK_URL ?? "",
   whatsappGroup: grupoAtivo.url,
   instagram:
-    import.meta.env.PUBLIC_INSTAGRAM ?? "https://www.instagram.com/promopokemontcg",
+    import.meta.env.PUBLIC_INSTAGRAM ?? "https://www.instagram.com/pokemon_tcg_promo",
   whatsappPersonal: whatsappPersonalBase,
   whatsappPersonalOrder: `${whatsappPersonalBase}?text=${personalOrderText}`,
   partnerStore:

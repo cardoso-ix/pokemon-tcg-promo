@@ -1,242 +1,159 @@
 ---
 import Base from "../layouts/Base.astro";
 import JoinButton from "../components/JoinButton.astro";
-import CardWallBackground from "../components/CardWallBackground.astro";
 import { site } from "../lib/site";
 ---
 
-<Base>
-  <!-- Mosaico de Cartas Reais de Pokémon TCG Ofuscadas no Fundo -->
-  <CardWallBackground />
+<Base fontesGoogle={false}>
+  <link slot="head" rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin />
 
-  <!-- Auras e Luzes Neon Sutis Fluidas (Fundo Liso) -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full bg-amber-500/[0.12] blur-[160px]"></div>
-    <div class="absolute top-[40%] left-1/2 -translate-x-1/2 w-[550px] h-[550px] rounded-full bg-cyan-500/[0.10] blur-[150px]"></div>
-    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-emerald-500/[0.10] blur-[160px]"></div>
-  </div>
+  <!-- Página de uma tela só: abre rápido no celular e leva para o grupo. Sem preço de produto. -->
+  <main id="conteudo" class="lp">
+    <div class="palco">
+      <div class="trio">
+        <span class="aura" aria-hidden="true"></span>
+        <img class="lado esq" src="/brand/selo-blastoise-176.webp" alt="" width="176" height="176" decoding="async" />
+        <img class="lado dir" src="/brand/selo-venusaur-176.webp" alt="" width="176" height="176" decoding="async" />
+        <img class="meio" src="/brand/selo-charizard-256.webp" alt="Pokémon TCG Promo" width="256" height="256" fetchpriority="high" />
+      </div>
 
-  <!-- Header Superior que some ao rolar a pagina (sem sticky) -->
-  <header class="relative z-10 border-b border-white/[0.08] bg-[#070d1e]/85 backdrop-blur-md">
-    <div class="mx-auto max-w-4xl px-5 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <img 
-          src="/brand/logo-grupo-pokemon-tcg-promo-96.webp" 
-          alt="Logo Pokémon TCG Promo" 
-          width="36" height="36"
-          class="w-9 h-9 rounded-full object-cover ring-2 ring-yellow-400/50 shadow-[0_0_12px_rgba(250,204,21,0.4)]"
-        />
-        <div>
-          <span class="font-display font-bold text-base tracking-wide text-white block leading-tight">{site.name}</span>
-          <span class="text-[10px] text-slate-400 font-medium">Grupo VIP de Ofertas</span>
-        </div>
+      <p class="selo"><i></i><span data-variante="selo">Grupo grátis · vagas abertas</span></p>
+
+      <h1>
+        <span data-variante="titulo">Oferta de Pokémon TCG</span>
+        <span data-variante="destaque" class="destaque">direto no seu WhatsApp</span>
+      </h1>
+
+      <p data-variante="texto" class="sub">
+        Preço comparado e cupom do <strong class="text-white">Mercado Livre</strong>, avisado na hora que a oferta sai.
+      </p>
+
+      <!-- Mensagem do anúncio: ?c=30anos ou ?c=lucario troca selo, título e texto antes da pintura -->
+      <script is:inline>
+        (function () {
+          var variantes = {
+            "30anos": {
+              selo: "Coleção 30 Anos · reposições no grupo",
+              titulo: "Coleção 30 Anos",
+              destaque: "sem pagar caro",
+              texto: "Avisamos as <strong class=\"text-white\">reposições da coleção de 30 anos Copag</strong> com cupom e preço real do Mercado Livre, antes que esgote."
+            },
+            lucario: {
+              selo: "Preço comparado · grupo grátis",
+              titulo: "Pague quase metade",
+              destaque: "do preço de loja",
+              texto: "Decks, boosters e boxes de <strong class=\"text-white\">Pokémon TCG</strong> com preço comparado e cupons no Mercado Livre. A gente garimpa, você só compra."
+            }
+          };
+          var c = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
+          var v = variantes[c];
+          if (!v) return;
+          document.querySelectorAll("[data-variante]").forEach(function (el) {
+            var chave = el.getAttribute("data-variante");
+            if (chave === "texto") el.innerHTML = v.texto;
+            else if (v[chave]) el.textContent = v[chave];
+          });
+        })();
+      </script>
+
+      <div class="acao">
+        <JoinButton class="w-full" label="ENTRAR NO GRUPO GRÁTIS" sublabel="Abre direto no WhatsApp" size="lg" />
       </div>
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 font-mono text-[11px] font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-livedot"></span>
-          Acesso Gratuito
-        </span>
-      </div>
+
+      <ul class="garantias">
+        <li>Sem cadastro</li>
+        <li>Só administradores falam</li>
+        <li>Saia quando quiser</li>
+      </ul>
+
+      <p class="prova"><b>Quase 2 mil pessoas</b> já recebem as ofertas</p>
     </div>
-  </header>
-
-  <!-- Conteúdo Principal 100% Centralizado -->
-  <main id="conteudo" class="relative z-10">
-
-    <!-- HERO SECTION CENTRALIZADO -->
-    <section class="px-5 pt-6 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-24 text-center">
-      <div class="mx-auto max-w-3xl flex flex-col items-center justify-center">
-
-        <!-- LOGO OFICIAL DO GRUPO NO CENTRO (MEDALHÃO AMPLIADO COM AURA) -->
-        <div class="relative mb-6 sm:mb-9 group">
-          <!-- Auras de Brilho Dourado e Fogo ao Redor da Logo Expandidas -->
-          <div aria-hidden="true" class="absolute -inset-6 bg-gradient-to-r from-amber-500/45 via-orange-500/40 to-yellow-400/45 rounded-full blur-3xl opacity-85 group-hover:opacity-100 transition-opacity"></div>
-          
-          <div class="relative w-40 h-40 sm:w-60 sm:h-60 md:w-68 md:h-68 lg:w-72 lg:h-72 rounded-full p-[4px] bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-600 shadow-[0_0_60px_rgba(250,204,21,0.55),0_25px_50px_rgba(0,0,0,0.85)] animate-float">
-            <img 
-              src="/brand/logo-grupo-pokemon-tcg-promo.webp" 
-              alt="Logo Oficial Pokémon TCG Promo com Charizard" 
-              width="288" height="288"
-              class="w-full h-full object-cover rounded-full select-none"
-              loading="eager"
-              fetchpriority="high"
-            />
-          </div>
-
-          <!-- Badge Flutuante Oficial -->
-          <div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
-            <span class="px-4 py-1.5 rounded-full bg-[#070d1e] border border-amber-400/60 text-amber-300 font-display font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-xl backdrop-blur-md flex items-center gap-1.5 ring-1 ring-white/20">
-              <span>✨</span> Comunidade Oficial
-            </span>
-          </div>
-        </div>
-
-        <!-- Badge de Status Dinâmico -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-center leading-snug max-w-full mb-4">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-livedot"></span>
-          <span data-variante="selo">⚡ Grupo VIP Oficial · Vagas Abertas Hoje</span>
-        </div>
-
-        <!-- Título Principal 100% Centralizado -->
-        <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-white max-w-2xl">
-          <span data-variante="titulo">Pokémon</span>
-          <span data-variante="destaque" class="block text-gradient-gold drop-shadow-[0_0_40px_rgba(250,204,21,0.5)] mt-1.5">
-            TCG Promo
-          </span>
-        </h1>
-
-        <!-- Subtítulo Centralizado -->
-        <p data-variante="texto" class="mt-4 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-          Monitore <strong class="text-white">Booster Boxes, Triple Packs, Latas e Sleeves</strong> com preço comparado e cupons relâmpago no Mercado Livre. Receba alertas imediatos antes que esgote!
-        </p>
-
-        <!-- Mensagem do anúncio: ?c=30anos ou ?c=lucario troca selo, título e texto antes da pintura -->
-        <script is:inline>
-          (function () {
-            var variantes = {
-              "30anos": {
-                selo: "⚡ Coleção 30 Anos Pokémon · Reposições no grupo",
-                titulo: "Coleção 30 Anos",
-                destaque: "sem pagar caro",
-                texto: "Avisamos as <strong class=\"text-white\">reposições da coleção de 30 anos Copag</strong> com cupom e preço real do Mercado Livre, antes que esgote. Produtos originais e lacrados."
-              },
-              lucario: {
-                selo: "⚡ Preço comparado · Grupo VIP grátis",
-                titulo: "Pague quase metade",
-                destaque: "do preço de loja",
-                texto: "Decks, boosters e boxes de <strong class=\"text-white\">Pokémon TCG</strong> com preço comparado e cupons no Mercado Livre. A gente garimpa, você só compra."
-              }
-            };
-            var c = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
-            var v = variantes[c];
-            if (!v) return;
-            document.querySelectorAll("[data-variante]").forEach(function (el) {
-              var chave = el.getAttribute("data-variante");
-              if (chave === "texto") el.innerHTML = v.texto;
-              else if (v[chave]) el.textContent = v[chave];
-            });
-          })();
-        </script>
-
-        <!-- BOTÃO PRINCIPAL DO WHATSAPP CENTRALIZADO COM RADAR PULSE E SHIMMER -->
-        <div class="w-full max-w-md mt-6 sm:mt-8">
-          <JoinButton class="w-full" label="ENTRAR NO GRUPO VIP GRÁTIS" sublabel="⚡ Alertas imediatos antes que esgote" size="lg" />
-
-          <!-- Micro-Garantias de Confiança -->
-          <div class="mt-4 flex items-center justify-center gap-5 text-xs text-slate-400">
-            <span class="flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              100% Grátis · Sem Cadastro
-            </span>
-            <span class="flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-              Silencioso · Zero Spam
-            </span>
-          </div>
-        </div>
-
-        <!-- BARRA DE PROVA SOCIAL E DINÂMICA AO VIVO CENTRALIZADA -->
-        <div class="mt-8 w-full max-w-xl">
-          <div class="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-1.5 backdrop-blur-md">
-            <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06] text-xs">
-              
-              <div class="flex items-center justify-center gap-2 py-2.5 px-3">
-                <span class="text-base">🔥</span>
-                <span class="font-medium text-slate-200">2.000+ Colecionadores</span>
-                <span class="flex items-center gap-1 rounded-full bg-red-500/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-red-400">
-                  <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-livedot"></span>
-                  Ao vivo
-                </span>
-              </div>
-
-              <div class="flex items-center justify-center gap-2 py-2.5 px-3">
-                <span class="text-base">⚡</span>
-                <span class="font-medium text-slate-200">Preço Comparado</span>
-              </div>
-
-              <div class="flex items-center justify-center gap-2 py-2.5 px-3">
-                <span class="text-base">🎟️</span>
-                <span class="font-medium text-slate-200">Cupons Exclusivos</span>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SEÇÃO DE BENEFÍCIOS CENTRALIZADA -->
-    <section class="border-t border-white/[0.08] bg-[#0d152a]/70 py-12 sm:py-16 px-5 relative backdrop-blur-sm">
-      <div class="mx-auto max-w-4xl text-center">
-        
-        <div class="max-w-xl mx-auto mb-10">
-          <span class="font-mono text-cyan-400 text-xs uppercase tracking-widest font-semibold block mb-2">Por que fazer parte?</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Só o que importa para quem coleciona e joga</h2>
-          <p class="text-slate-400 text-sm mt-2">Sem spam, sem conversas paralelas. Alertas rápidos de liquidação em lojas confiáveis.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
-          
-          <!-- Card 1: Curadoria 24h Centralizado -->
-          <div class="relative rounded-2xl border border-cyan-500/20 bg-white/[0.02] p-6 sm:p-7 backdrop-blur-sm hover:border-cyan-500/40 transition-colors flex flex-col items-center text-center justify-center">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-sky-600 flex items-center justify-center text-slate-950 text-2xl font-bold mb-4 shadow-[0_0_25px_rgba(34,230,255,0.4)]">
-              ⚡
-            </div>
-            <h3 class="font-display font-bold text-lg sm:text-xl text-white">1. Curadoria 24 Horas</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed max-w-xs">
-              Robôs monitoram as maiores lojas e avisam no segundo exato em que o preço cai ou entra em promoção relâmpago.
-            </p>
-          </div>
-
-          <!-- Card 2: Cupons Secretos Centralizado -->
-          <div class="relative rounded-2xl border border-amber-500/20 bg-white/[0.02] p-6 sm:p-7 backdrop-blur-sm hover:border-amber-500/40 transition-colors flex flex-col items-center text-center justify-center">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-yellow-500 flex items-center justify-center text-slate-950 text-2xl font-bold mb-4 shadow-[0_0_25px_rgba(250,204,21,0.4)]">
-              🎟️
-            </div>
-            <h3 class="font-display font-bold text-lg sm:text-xl text-white">2. Cupons Validados</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed max-w-xs">
-              Códigos de cupons do Mercado Livre testados previamente para você aplicar e economizar no carrinho.
-            </p>
-          </div>
-
-          <!-- Card 3: Grupo Silencioso Centralizado -->
-          <div class="relative rounded-2xl border border-emerald-500/20 bg-white/[0.02] p-6 sm:p-7 backdrop-blur-sm hover:border-emerald-500/40 transition-colors flex flex-col items-center text-center justify-center">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-slate-950 text-2xl font-bold mb-4 shadow-[0_0_25px_rgba(37,211,102,0.4)]">
-              🔇
-            </div>
-            <h3 class="font-display font-bold text-lg sm:text-xl text-white">3. Grupo 100% Silencioso</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed max-w-xs">
-              Apenas os administradores enviam ofertas. Zero conversas paralelas, zero bom dia. Foco total em economizar.
-            </p>
-          </div>
-
-        </div>
-
-        <!-- Segundo Botão CTA Centralizado -->
-        <div class="mt-10 flex justify-center">
-          <div class="w-full max-w-md">
-            <JoinButton class="w-full" label="ACESSAR GRUPO VIP GRÁTIS" sublabel="⚡ Alertas imediatos no WhatsApp" size="lg" />
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SEÇÃO DE PLATAFORMAS MONITORADAS CENTRALIZADA -->
-    <section class="py-10 px-5 text-center">
-      <div class="mx-auto max-w-3xl">
-        <h3 class="font-display text-sm font-semibold text-slate-300 uppercase tracking-wider">Lojas e Marketplaces Acompanhados</h3>
-        <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">Compre com total segurança diretamente no aplicativo das lojas oficiais.</p>
-        
-        <div class="mt-5 flex flex-wrap justify-center gap-2.5">
-          <span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] text-xs font-medium text-slate-200">Mercado Livre (Frete Full)</span>
-          <span class="px-3.5 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] text-xs font-medium text-slate-200">Lojas Oficiais Copag</span>
-        </div>
-      </div>
-    </section>
-
   </main>
+
+  <style>
+    @font-face { font-family: Archivo; src: url(/fontes/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+    /* A página inicial troca as fontes do Google pela fonte local do blog */
+    :global(:root) { --font-display: Archivo, ui-sans-serif, system-ui, sans-serif; --font-body: Archivo, ui-sans-serif, system-ui, sans-serif; }
+
+    .lp {
+      --fundo: #080b16; --texto: #eef1f7; --fraco: #a9b3c7; --amarelo: #ffd42e;
+      position: relative; z-index: 1; overflow: clip; isolation: isolate;
+      display: grid; align-content: center; min-height: 100svh;
+      padding: 1.4rem 1.25rem 2.6rem;
+      background: var(--fundo); color: var(--texto); text-align: center;
+      font: 400 1.0625rem/1.55 Archivo, ui-sans-serif, system-ui, sans-serif;
+    }
+    /* Parede de cartas bem escurecida, com luz amarela em cima e azul embaixo */
+    .lp::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(34rem 22rem at 50% 6%, #ffd42e2e, transparent 68%),
+        radial-gradient(30rem 22rem at 50% 104%, #2f6bff38, transparent 70%),
+        linear-gradient(#080b16a6, #080b16e6 46%, #080b16f7),
+        url(/brand/fundo-cartas-540.webp) center / cover;
+    }
+    .palco { width: min(100%, 34rem); margin: 0 auto; }
+
+    /* Os três selos dos grupos */
+    .trio { position: relative; width: min(100%, 20rem); height: 9.5rem; margin: 0 auto; }
+    .aura { position: absolute; inset: -2.2rem 1rem; z-index: -1; border-radius: 50%; background: conic-gradient(#ffd42e, #ff7a3d, #6aa8ff, #5be3a1, #ffd42e); filter: blur(38px); opacity: .5; animation: gira 16s linear infinite; }
+    .trio img { position: absolute; border-radius: 50%; }
+    .meio { left: 50%; top: 0; width: 9.5rem; height: 9.5rem; margin-left: -4.75rem; box-shadow: 0 0 0 3px var(--amarelo), 0 0 3.2rem #ffd42e80, 0 1.2rem 2.4rem #000b; animation: chega .7s cubic-bezier(.16, 1, .3, 1) both, flutua 5s ease-in-out .7s infinite; }
+    .lado { top: 1.9rem; width: 6.2rem; height: 6.2rem; box-shadow: 0 .8rem 1.8rem #000c; }
+    .esq { left: 0; rotate: -10deg; animation: abre-esq .8s cubic-bezier(.16, 1, .3, 1) .12s both; }
+    .dir { right: 0; rotate: 10deg; animation: abre-dir .8s cubic-bezier(.16, 1, .3, 1) .12s both; }
+
+    .selo { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.5rem; padding: .34rem .85rem; border-radius: 99px; background: #25d3661f; box-shadow: inset 0 0 0 1px #25d36655; color: #86f0b1; font-size: .84rem; font-weight: 700; }
+    .selo i { width: .5rem; height: .5rem; flex: none; border-radius: 50%; background: #25d366; animation: pulso 1.8s infinite; }
+
+    h1 { margin-top: .9rem; font-size: clamp(2.2rem, 10.2vw, 4.4rem); font-stretch: 118%; font-weight: 800; line-height: 1.03; letter-spacing: -.02em; text-wrap: balance; }
+    h1 span { display: block; }
+    .destaque { color: var(--amarelo); text-shadow: 0 0 2.2rem #ffd42e59; }
+    .sub { max-width: 26rem; margin: .95rem auto 0; color: #d3d9e6; font-size: 1.08rem; text-wrap: pretty; }
+
+    .acao { max-width: 26rem; margin: 1.5rem auto 0; }
+    /* Botão maior que o padrão, com o texto numa linha só no celular */
+    .acao :global(.wa-btn > div) { padding: 1.2rem 1rem; }
+    .acao :global(.wa-btn .font-display) { font-size: clamp(.98rem, 4.5vw, 1.2rem); font-stretch: 92%; letter-spacing: 0; white-space: nowrap; }
+
+    .garantias { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1rem; margin-top: 1.1rem; color: var(--fraco); font-size: .88rem; }
+    .garantias li { display: inline-flex; align-items: center; gap: .35rem; }
+    .garantias li::before { content: "✓"; color: #25d366; font-weight: 800; }
+    .prova { margin-top: 1.1rem; color: var(--fraco); font-size: .95rem; }
+    .prova b { color: var(--texto); }
+
+    @keyframes gira { to { transform: rotate(1turn); } }
+    @keyframes flutua { 50% { transform: translateY(-.4rem); } }
+    @keyframes chega { from { opacity: 0; transform: scale(.7); } }
+    @keyframes abre-esq { from { opacity: 0; transform: translateX(4.5rem); } }
+    @keyframes abre-dir { from { opacity: 0; transform: translateX(-4.5rem); } }
+    @keyframes pulso { 0% { box-shadow: 0 0 0 0 #25d36699; } 70%, 100% { box-shadow: 0 0 0 .5rem transparent; } }
+
+    @media (min-width: 768px) {
+      .trio { width: 26rem; height: 12.5rem; }
+      .meio { width: 12.5rem; height: 12.5rem; margin-left: -6.25rem; }
+      .lado { top: 2.6rem; width: 8rem; height: 8rem; }
+      .palco { width: min(100%, 48rem); }
+      .selo { margin-top: 2rem; }
+      h1 { font-size: clamp(2.6rem, 4.6vw, 3.5rem); }
+      .sub { font-size: 1.2rem; }
+    }
+    /* Tela baixa (navegador do Instagram e do Facebook): selos menores para o botão caber sem rolar */
+    @media (max-height: 700px) and (max-width: 767px) {
+      .lp { padding-top: .9rem; }
+      .trio { width: 16.5rem; height: 7.4rem; }
+      .meio { width: 7.4rem; height: 7.4rem; margin-left: -3.7rem; }
+      .lado { top: 1.4rem; width: 5.2rem; height: 5.2rem; }
+      .selo { margin-top: 1rem; }
+      h1 { margin-top: .7rem; font-size: clamp(2rem, 9.4vw, 2.6rem); }
+      .sub { margin-top: .7rem; font-size: 1rem; }
+      .acao { margin-top: 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aura, .meio, .lado, .selo i { animation: none; }
+    }
+  </style>
 
   <!-- RODAPÉ INSTITUCIONAL CENTRALIZADO -->
   <footer class="border-t border-white/[0.08] bg-[#050a17] px-5 pt-10 pb-28 md:pb-10 relative z-10 text-xs text-slate-400 text-center">
@@ -250,6 +167,10 @@ import { site } from "../lib/site";
           <a href={site.partnerStore} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors">Loja no Mercado Livre</a>
           <span>·</span>
           <a href={site.whatsappPersonalOrder} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors">Fale Conosco</a>
+          <span>·</span>
+          <a href="https://blog.pokemontcgpromo.online/?utm_source=site&utm_medium=rodape" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors">Blog</a>
+          <span>·</span>
+          <a href={site.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors">Instagram</a>
           <span>·</span>
           <a href="/privacidade" class="hover:text-cyan-300 transition-colors">Privacidade</a>
           <span>·</span>
@@ -267,7 +188,7 @@ import { site } from "../lib/site";
 
   <!-- STICKY BOTTOM CTA FIXO NO MOBILE -->
   <div id="sticky-cta" class="sticky-cta lg:hidden">
-    <JoinButton class="w-full" label="ENTRAR NO GRUPO VIP GRÁTIS" sublabel="" size="md" />
+    <JoinButton class="w-full" label="ENTRAR NO GRUPO GRÁTIS" sublabel="" size="md" />
   </div>
   <script is:inline>
     (function () {
