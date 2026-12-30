@@ -5,7 +5,7 @@ import { site } from "../lib/site";
 ---
 
 <Base fontesGoogle={false}>
-  <link slot="head" rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="preload" href="/fontes/archivo-800.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Página de uma tela só: abre rápido no celular e leva para o grupo. Sem preço de produto. -->
   <main id="conteudo" class="lp">
@@ -17,15 +17,15 @@ import { site } from "../lib/site";
         <img class="meio" src="/brand/selo-charizard-256.webp" alt="Pokémon TCG Promo" width="256" height="256" fetchpriority="high" />
       </div>
 
-      <p class="selo"><i></i><span data-variante="selo">Grupo grátis · vagas abertas</span></p>
+      <p class="selo"><i></i><span data-variante="selo">Grupo grátis · vagas abertas hoje</span></p>
 
       <h1>
-        <span data-variante="titulo">Oferta de Pokémon TCG</span>
-        <span data-variante="destaque" class="destaque">direto no seu WhatsApp</span>
+        <span data-variante="titulo">Pokémon</span>
+        <span data-variante="destaque" class="destaque">TCG Promo</span>
       </h1>
 
       <p data-variante="texto" class="sub">
-        Preço comparado e cupom do <strong class="text-white">Mercado Livre</strong>, avisado na hora que a oferta sai.
+        Booster, box e acessórios com <strong class="text-white">preço comparado e cupom do Mercado Livre</strong>. O aviso chega na hora no seu WhatsApp.
       </p>
 
       <!-- Mensagem do anúncio: ?c=30anos ou ?c=lucario troca selo, título e texto antes da pintura -->
@@ -48,6 +48,8 @@ import { site } from "../lib/site";
           var c = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
           var v = variantes[c];
           if (!v) return;
+          // Frase de anúncio é mais longa que o nome: o título usa letra menor e pode quebrar linha
+          document.querySelector("h1").setAttribute("data-frase", "");
           document.querySelectorAll("[data-variante]").forEach(function (el) {
             var chave = el.getAttribute("data-variante");
             if (chave === "texto") el.innerHTML = v.texto;
@@ -61,19 +63,25 @@ import { site } from "../lib/site";
       </div>
 
       <ul class="garantias">
-        <li>Sem cadastro</li>
+        <li>100% grátis, sem cadastro</li>
         <li>Só administradores falam</li>
       </ul>
 
-      <p class="prova"><b>Quase 2 mil pessoas</b> já recebem as ofertas</p>
+      <ul class="fatos">
+        <li><span aria-hidden="true">🔥</span><b>Quase 2 mil</b>pessoas no grupo</li>
+        <li><span aria-hidden="true">⚡</span><b>Preço</b>comparado</li>
+        <li><span aria-hidden="true">🎟️</span><b>Cupons</b>validados</li>
+      </ul>
     </div>
   </main>
 
   <style>
-    @font-face { font-family: Archivo; src: url(/fontes/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+    /* Só o peso 800, só letras latinas: 14 KB (a fonte completa do blog tem 88 KB) */
+    @font-face { font-family: Archivo; src: url(/fontes/archivo-800.woff2) format("woff2"); font-weight: 600 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-    /* A página inicial troca as fontes do Google pela fonte local do blog */
-    :global(:root) { --font-display: Archivo, ui-sans-serif, system-ui, sans-serif; --font-body: Archivo, ui-sans-serif, system-ui, sans-serif; }
+    /* Sem fontes do Google: o texto usa a fonte do próprio celular e só o título e o botão usam a fonte do blog.
+       Assim nada muda de lugar quando a fonte termina de chegar. */
+    :global(:root) { --font-display: Archivo, ui-sans-serif, system-ui, sans-serif; --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 
     .lp {
       --fundo: #080b16; --texto: #eef1f7; --fraco: #a9b3c7; --amarelo: #ffd42e;
@@ -81,7 +89,7 @@ import { site } from "../lib/site";
       display: grid; align-content: center; min-height: 100svh;
       padding: 1.4rem 1.25rem 2.6rem;
       background: var(--fundo); color: var(--texto); text-align: center;
-      font: 400 1.0625rem/1.55 Archivo, ui-sans-serif, system-ui, sans-serif;
+      font: 400 1.0625rem/1.55 var(--font-body);
     }
     /* Parede de cartas bem escurecida, com luz amarela em cima e azul embaixo */
     .lp::before {
@@ -106,21 +114,28 @@ import { site } from "../lib/site";
     .selo { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.5rem; padding: .34rem .85rem; border-radius: 99px; background: #25d3661f; box-shadow: inset 0 0 0 1px #25d36655; color: #86f0b1; font-size: .84rem; font-weight: 700; }
     .selo i { width: .5rem; height: .5rem; flex: none; border-radius: 50%; background: #25d366; animation: pulso 1.8s infinite; }
 
-    h1 { margin-top: .9rem; font-size: clamp(2.2rem, 10.2vw, 4.4rem); font-stretch: 118%; font-weight: 800; line-height: 1.03; letter-spacing: -.02em; text-wrap: balance; }
-    h1 span { display: block; }
-    .destaque { color: var(--amarelo); text-shadow: 0 0 2.2rem #ffd42e59; }
-    .sub { max-width: 26rem; margin: .95rem auto 0; color: #d3d9e6; font-size: 1.08rem; text-wrap: pretty; }
+    /* Título em duas linhas fixas, uma embaixo da outra */
+    h1 { margin-top: .9rem; font-family: var(--font-display); font-size: clamp(2.8rem, 15vw, 5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.025em; }
+    h1 span { display: block; white-space: nowrap; }
+    h1[data-frase] { font-size: clamp(1.8rem, 8.2vw, 3.4rem); line-height: 1.06; }
+    h1[data-frase] span { white-space: normal; text-wrap: balance; }
+    .destaque { padding-bottom: .08em; background: linear-gradient(100deg, #fef08a, #ffd42e 42%, #38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { max-width: 27rem; margin: .95rem auto 0; color: #d3d9e6; font-size: 1.05rem; text-wrap: balance; }
 
     .acao { max-width: 26rem; margin: 1.5rem auto 0; }
     /* Botão maior que o padrão, com o texto numa linha só no celular */
     .acao :global(.wa-btn > div) { padding: 1.2rem 1rem; }
-    .acao :global(.wa-btn .font-display) { font-size: clamp(.98rem, 4.5vw, 1.2rem); font-stretch: 92%; letter-spacing: 0; white-space: nowrap; }
+    .acao :global(.wa-btn .font-display) { font-size: clamp(.8rem, 4.2vw, 1.15rem); font-weight: 800; letter-spacing: 0; line-height: 1.25; white-space: nowrap; }
 
     .garantias { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1rem; margin-top: 1.1rem; color: var(--fraco); font-size: .88rem; }
     .garantias li { display: inline-flex; align-items: center; gap: .35rem; }
     .garantias li::before { content: "✓"; color: #25d366; font-weight: 800; }
-    .prova { margin-top: 1.1rem; color: var(--fraco); font-size: .95rem; }
-    .prova b { color: var(--texto); }
+    /* Os três quadros da página antiga, lado a lado */
+    .fatos { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 26rem; margin: 1.2rem auto 0; border-radius: 16px; background: #ffffff0a; box-shadow: inset 0 0 0 1px #ffffff21; }
+    .fatos li { padding: .7rem .25rem .75rem; color: var(--fraco); font-size: .8rem; line-height: 1.3; }
+    .fatos li + li { box-shadow: -1px 0 0 #ffffff1a; }
+    .fatos span { display: block; margin-bottom: .2rem; font-size: 1.1rem; line-height: 1; }
+    .fatos b { display: block; color: var(--texto); font-size: .92rem; }
 
     @keyframes gira { to { transform: rotate(1turn); } }
     @keyframes flutua { 50% { transform: translateY(-.4rem); } }
@@ -135,8 +150,7 @@ import { site } from "../lib/site";
       .lado { top: 2.6rem; width: 8rem; height: 8rem; }
       .palco { width: min(100%, 48rem); }
       .selo { margin-top: 2rem; }
-      h1 { font-size: clamp(2.6rem, 4.6vw, 3.5rem); }
-      .sub { font-size: 1.2rem; }
+      .sub { font-size: 1.15rem; }
     }
     /* Tela baixa (navegador do Instagram e do Facebook): selos menores para o botão caber sem rolar */
     @media (max-height: 700px) and (max-width: 767px) {
@@ -145,8 +159,8 @@ import { site } from "../lib/site";
       .meio { width: 7.4rem; height: 7.4rem; margin-left: -3.7rem; }
       .lado { top: 1.4rem; width: 5.2rem; height: 5.2rem; }
       .selo { margin-top: 1rem; }
-      h1 { margin-top: .7rem; font-size: clamp(2rem, 9.4vw, 2.6rem); }
-      .sub { margin-top: .7rem; font-size: 1rem; }
+      h1 { margin-top: .7rem; font-size: clamp(2.6rem, 13vw, 3.3rem); }
+      .sub { margin-top: .6rem; font-size: 1rem; }
       .acao { margin-top: 1.1rem; }
     }
     @media (prefers-reduced-motion: reduce) {
